@@ -1,7 +1,44 @@
-Gobuster
-Go Report Card</a>](https://goreportcard.com/report/github.com/OJ/gobuster/v3) <a href=![License](https://github.com/OJ/gobuster/blob/master/LICENSE) ![Backers on Open Collective](https://opencollective.com/gobuster) ![Sponsors on Open Collective" />
+# Gobuster (Android)
 
-💻 Introduction
+A native Android app for directory/file brute-forcing, inspired by the
+[gobuster](https://github.com/OJ/gobuster) `dir` mode. Enter a target URL and a
+wordlist, and the app requests each candidate path concurrently (with optional
+file extensions) and lists the responses whose status codes count as a hit.
+
+> ⚠️ Only scan systems you are explicitly authorized to test.
+
+## Build
+
+Requirements: Android SDK (platform `android-36.1`, build-tools `36.1.0`) and JDK 17+.
+The Gradle wrapper pins the required Gradle version.
+
+```bash
+# Decode the bundled debug keystore (needed for the debug signing config)
+base64 -d debug.keystore.base64 > debug.keystore
+
+# Point Gradle at your SDK (or export ANDROID_HOME)
+echo "sdk.dir=/path/to/Android/Sdk" > local.properties
+
+# Run unit tests and build the debug APK
+./gradlew testDebugUnitTest assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Usage
+
+1. Launch the app and enter a **Target URL** (e.g. `https://example.com`).
+2. Optionally set file **Extensions** (`php,html,js`), **Threads**, and status
+   codes to exclude (default `404`).
+3. Paste or edit the **Wordlist** (one entry per line; `#` lines are ignored).
+4. Tap **Start scan**. Hits appear live with their status code, size, and any
+   redirect target. **Stop** cancels an in-progress scan.
+
+---
+
+The original gobuster CLI documentation is retained below for reference.
+
+## 💻 Introduction
 A fast and flexible brute-forcing tool written in Go
 
 Gobuster is a high-performance directory/file, DNS and virtual host brute-forcing tool written in Go. It's designed to be fast, reliable, and easy to use for security professionals and penetration testers.
